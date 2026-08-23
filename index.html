@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amine | جميع روابطي 🧭</title>
+
+  <!-- ===================== SEO / SHARE ===================== -->
+  <meta name="description" content="Amine — صاحب MarocHubOnline 🧭 جميع روابطي وصفحاتي في مكان واحد">
+  <meta property="og:title" content="Amine 🧭 | Build your mentality">
+  <meta property="og:description" content="جميع روابطي وصفحاتي في مكان واحد">
+  <meta property="og:image" content="https://alyoussfiamine-pixel.github.io/og-banner.png">
+  <meta property="og:url" content="https://alyoussfiamine-pixel.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧭</text></svg>">
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+</head>
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(-45deg,#0f172a,#1e3a8a,#065f46,#0f172a);
+  background-size:400% 400%;
+  animation:gradientMove 14s ease infinite;
+  display:flex;
+  justify-content:center;
+  padding:40px 16px 60px;
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+@media (prefers-reduced-motion: reduce){
+  body{animation:none}
+}
+
+.wrap{
+  width:100%;
+  max-width:460px;
+}
+
+/* ---------- SHARE BUTTON ---------- */
+
+.share-btn{
+  position:fixed;
+  top:18px;
+  left:18px;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(8px);
+  color:#fff;
+  font-size:1.15rem;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.share-btn:hover{
+  background:rgba(255,255,255,.22);
+  transform:scale(1.06);
+}
+
+/* ---------- HEADER ---------- */
+
+header{
+  text-align:center;
+  margin-bottom:28px;
+}
+
+.avatar{
+  width:112px;
+  height:112px;
+  margin:0 auto 16px;
+  border-radius:50%;
+  padding:4px;
+  background:linear-gradient(135deg,#2563eb,#10b981);
+  animation:floaty 5s ease-in-out infinite;
+}
+
+@keyframes floaty{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-7px)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .avatar{animation:none}
+}
+
+.avatar .inner{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#0f172a;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:3rem;
+  overflow:hidden;
+}
+
+.avatar .inner img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+h1{
+  color:#fff;
+  font-size:1.7rem;
+  margin-bottom:8px;
+}
+
+.bio{
+  color:rgba(255,255,255,.75);
+  line-height:1.6;
+  font-size:.95rem;
+  max-width:360px;
+  margin:0 auto;
+}
+
+/* ---------- LINK CARDS ---------- */
+
+.links{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  margin-bottom:26px;
+}
+
+.link-card{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  background:rgba(255,255,255,.09);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:15px;
+  padding:15px 17px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:bold;
+  transition:.22s;
+}
+
+.link-card:hover{
+  transform:translateY(-3px) scale(1.01);
+  background:rgba(255,255,255,.16);
+  border-color:rgba(16,185,129,.55);
+  box-shadow:0 10px 26px rgba(0,0,0,.28);
+}
+
+.link-icon{
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  border-radius:11px;
+  background:rgba(255,255,255,.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.25rem;
+  position:relative;
+}
+
+.link-icon img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  border-radius:11px;
+  background:rgba(15,23,42,.55);
+}
+
+.link-card .arrow{
+  margin-inline-start:auto;
+  color:rgba(255,255,255,.55);
+  font-weight:normal;
+}
+
+/* ---------- SOCIALS ---------- */
+
+.socials{
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  margin-bottom:30px;
+}
+
+.social{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:1.2rem;
+  text-decoration:none;
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.2);
+  transition:.2s;
+}
+
+.social:hover{
+  transform:translateY(-4px) scale(1.08);
+  background:rgba(255,255,255,.2);
+}
+
+/* ---------- FOOTER ---------- */
+
+footer{
+  text-align:center;
+  color:rgba(255,255,255,.55);
+  font-size:.82rem;
+  line-height:2;
+}
+
+.visits{
+  display:inline-block;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:20px;
+  padding:5px 14px;
+  margin-bottom:6px;
+  color:rgba(255,255,255,.8);
+}
+
+footer a{
+  color:#10b981;
+  text-decoration:none;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<button class="share-btn" onclick="sharePage()" title="شارك الصفحة">📤</button>
+
+<div class="wrap">
+
+  <header>
+    <div class="avatar">
+      <div class="inner" id="avatarInner">🧭</div>
+    </div>
+    <h1 id="displayName"></h1>
+    <p class="bio" id="bio"></p>
+  </header>
+
+  <div class="links" id="links"></div>
+
+  <div class="socials" id="socials"></div>
+
+  <footer>
+    <span class="visits" id="visits" style="display:none"></span><br>
+    Made with 🧭 by <a href="https://alyoussfiamine-pixel.github.io/MarocHubOnline/" target="_blank" rel="noopener">MarocHubOnline</a>
+  </footer>
+
+</div>
+
+<script>
+
+/* =====================================================
+   ★★★ CONFIG — HNA BDEL GA3 CHI 3LA 9ADAK ★★★
+   -----------------------------------------------------
+   - name  : smitek kifach bghiti ybane
+   - bio   : wasf sghir dyalek
+   - photo : link dyal sora dyalek (khllih "" ila ma3andekch)
+   - links : les liens li bghiti (zid / 7yd 3la 9ad ma bghiti)
+   - socials : les réseaux dyalek — bdel ghir URL
+   ===================================================== */
+
+const CONFIG = {
+
+  name: "Amine 🧭",
+
+  bio: "صاحب MarocHubOnline 🧭 | Build your mentality 💭",
+
+  photo: "profile.png",
+
+  links: [
+    {
+      title: "🧭 MarocHubOnline — دليل المواقع",
+      url: "https://alyoussfiamine-pixel.github.io/MarocHubOnline/",
+      icon: "🧭"
+    }
+  ],
+
+  /* Logos 7a9i9iyin b SVG — inline f page (bla CDN, mustaqila 100%) */
+  socials: [
+    {
+      name: "Instagram",
+      url: "https://www.instagram.com/mentality.built",
+      svg: `<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <defs>
+                <linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FEDA75"/>
+                  <stop offset="25%" stop-color="#FA7E1E"/>
+                  <stop offset="50%" stop-color="#D62976"/>
+                  <stop offset="75%" stop-color="#962FBF"/>
+                  <stop offset="100%" stop-color="#4F5BD5"/>
+                </linearGradient>
+              </defs>
+              <rect x="2.2" y="2.2" width="19.6" height="19.6" rx="5.5" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/>
+              <circle cx="12" cy="12" r="4.6" fill="none" stroke="url(#igGrad)" stroke-width="2.2"/>
+              <circle cx="17.6" cy="6.4" r="1.4" fill="url(#igGrad)"/>
+            </svg>`
+    },
+    {
+      name: "TikTok",
+      url: "https://www.tiktok.com/@amine.al.1",
+      svg: `<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+              <path d="M9.5 3h2.2c.2 1.2.9 2.3 1.9 3 1 .8 2.2 1.2 3.4 1.2v2.3c-1.3 0-2.6-.3-3.7-1v5.7c0 3-2.4 5.4-5.4 5.4S2.5 17.2 2.5 14.2s2.4-5.4 5.4-5.4c.3 0 .6 0 .9.1v2.4c-.3-.1-.6-.2-.9-.2-1.7 0-3.1 1.4-3.1 3.1s1.4 3.1 3.1 3.1 3.1-1.4 3.1-3.1V3z" fill="#25F4EE" transform="translate(-1.3 0)"/>
+              <path d="M9.5 3h2.2c.2 1.2.9 2.3 1.9 3 1 .8 2.2 1.2 3.4 1.2v2.3c-1.3 0-2.6-.3-3.7-1v5.7c0 3-2.4 5.4-5.4 5.4S2.5 17.2 2.5 14.2s2.4-5.4 5.4-5.4c.3 0 .6 0 .9.1v2.4c-.3-.1-.6-.2-.9-.2-1.7 0-3.1 1.4-3.1 3.1s1.4 3.1 3.1 3.1 3.1-1.4 3.1-3.1V3z" fill="#FE2C55" transform="translate(1.3 0)"/>
+              <path d="M9.5 3h2.2c.2 1.2.9 2.3 1.9 3 1 .8 2.2 1.2 3.4 1.2v2.3c-1.3 0-2.6-.3-3.7-1v5.7c0 3-2.4 5.4-5.4 5.4S2.5 17.2 2.5 14.2s2.4-5.4 5.4-5.4c.3 0 .6 0 .9.1v2.4c-.3-.1-.6-.2-.9-.2-1.7 0-3.1 1.4-3.1 3.1s1.4 3.1 3.1 3.1 3.1-1.4 3.1-3.1V3z" fill="#fff"/>
+            </svg>`
+    },
+    {
+      name: "YouTube",
+      url: "https://youtube.com/@aminepalmar",
+      svg: `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8z" fill="#FF0000"/>
+              <path d="M9.5 8.7l6.3 3.3-6.3 3.3z" fill="#fff"/>
+            </svg>`
+    },
+    {
+      name: "GitHub",
+      url: "https://github.com/alyoussfiamine-pixel",
+      svg: `<svg viewBox="0 0 16 16" width="22" height="22" aria-hidden="true">
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z" fill="#fff"/>
+            </svg>`
+    }
+  ]
+};
+
+
+/* =====================================================
+   FIREBASE (nafs projet dyal MarocHub) — ghir bach
+   n7sebo 3adad ziyarat. Ila ma khddamch, page tkml 3adi.
+   ===================================================== */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDFvEhaSVZkR-6EwtufPAQSFDWv2RKJwUE",
+  authDomain: "morochubonline.firebaseapp.com",
+  projectId: "morochubonline",
+  storageBucket: "morochubonline.firebasestorage.app",
+  messagingSenderId: "698361937416",
+  appId: "1:698361937416:web:9558b44baf50a8fbd6dbbd",
+  measurementId: "G-QV1H1NND8H"
+};
+
+
+/* =====================================================
+   RENDER (ma tbdlch had l'partie)
+   ===================================================== */
+
+function escapeHTML(value){
+  return String(value)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#039;");
+}
+
+function isSafeUrl(url){
+  try{
+    const u = new URL(url, window.location.href);
+    return u.protocol === "http:" || u.protocol === "https:";
+  }catch(e){
+    return false;
+  }
+}
+
+function render(){
+  document.title = CONFIG.name + " | جميع روابطي 🧭";
+
+  document.getElementById("displayName").textContent = CONFIG.name;
+  document.getElementById("bio").textContent = CONFIG.bio;
+
+  if(CONFIG.photo && isSafeUrl(CONFIG.photo)){
+    document.getElementById("avatarInner").innerHTML =
+      `<img src="${escapeHTML(CONFIG.photo)}" alt="" onerror="this.remove()">`;
+  }
+
+  document.getElementById("links").innerHTML = CONFIG.links.map(l => {
+    if(!isSafeUrl(l.url)) return "";
+    const img = l.image && isSafeUrl(l.image)
+      ? `<img src="${escapeHTML(l.image)}" alt="" loading="lazy" onerror="this.remove()">`
+      : "";
+    return `
+      <a class="link-card" href="${escapeHTML(l.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="link-icon">${escapeHTML(l.icon || "🔗")}${img}</span>
+        <span>${escapeHTML(l.title)}</span>
+        <span class="arrow">↗</span>
+      </a>
+    `;
+  }).join("");
+
+  document.getElementById("socials").innerHTML = CONFIG.socials.map(s => {
+    if(!isSafeUrl(s.url)) return "";
+    const icon = s.svg || escapeHTML(s.icon || "🔗");
+    return `
+      <a class="social" href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHTML(s.name)}" aria-label="${escapeHTML(s.name)}">
+        ${icon}
+      </a>
+    `;
+  }).join("");
+}
+
+async function sharePage(){
+  const data = {
+    title: CONFIG.name,
+    text: CONFIG.bio,
+    url: window.location.href
+  };
+  try{
+    if(navigator.share){
+      await navigator.share(data);
+    }else{
+      await navigator.clipboard.writeText(window.location.href);
+      alert("تم نسخ الرابط ✅");
+    }
+  }catch(e){}
+}
+
+async function initVisits(){
+  try{
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+    const ref = db.collection("stats").doc("me");
+    await ref.set({ visits: firebase.firestore.FieldValue.increment(1) }, { merge:true });
+    const snap = await ref.get();
+    const count = (snap.data() && snap.data().visits) || 1;
+    const el = document.getElementById("visits");
+    el.style.display = "inline-block";
+    el.textContent = "👁️ " + count + " زائر";
+  }catch(e){
+    /* rules ma sm7och — l'counter kaytkheffa w page khddam 3adi */
+    console.warn("Visits counter skipped:", e);
+  }
+}
+
+render();
+initVisits();
+
+</script>
+
+</body>
+</html>
