@@ -2,6 +2,8 @@
 
 **[Accéder à ma page personnelle](https://alyoussfiamine-pixel.github.io/)**
 
+[![Aperçu de Mes liens](assets/apercu.jpg)](https://alyoussfiamine-pixel.github.io/)
+
 Ma page en arabe regroupe mes liens publics et mes profils. Elle sert aussi de point de départ pour découvrir mes projets.
 
 - [Infra Lab · EFM](https://alyoussfiamine-pixel.github.io/infra-lab/) — réviser M103 et M104.
